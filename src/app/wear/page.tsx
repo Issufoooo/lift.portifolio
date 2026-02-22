@@ -1,16 +1,9 @@
-﻿"use client";
+"use client";
 
 import { memo, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import {
+import { AnimatePresence, animate, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { EASE_SOFT } from "@/lib/motion";
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-  animate,
-} from "framer-motion";
 
 export const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -72,7 +65,7 @@ const Carousel = memo(
     const faceWidth = cylinderWidth / faceCount;
     const radius = cylinderWidth / (2 * Math.PI);
 
-    // Única fonte de verdade — sem useAnimation a criar conflito
+    //  nica fonte de verdade   sem useAnimation a criar conflito
     const rotation = useMotionValue(0);
     const smoothRotation = useSpring(rotation, { stiffness: 70, damping: 18, mass: 0.35 });
     const transform = useTransform(
@@ -92,12 +85,12 @@ const Carousel = memo(
           className="relative flex h-full origin-center cursor-grab justify-center active:cursor-grabbing"
           style={{
             transform,
-            // SEM rotateY aqui — conflituava com o transform acima
+            // SEM rotateY aqui   conflituava com o transform acima
             width: cylinderWidth,
             transformStyle: "preserve-3d",
             touchAction: "pan-y", // scroll vertical normal no mobile
           }}
-          // FIX: info.delta.x é incremental (por frame), não acumulado como offset.x
+          // FIX: info.delta.x   incremental (por frame), n o acumulado como offset.x
           onDrag={(_, info) => {
             if (!isCarouselActive) return;
             rotation.set(rotation.get() + info.delta.x * DRAG_SENS);
@@ -182,7 +175,7 @@ export default function WearPage() {
             <h1 className="text-4xl md:text-6xl font-semibold tracking-tight leading-[0.95]">
               Produto com linguagem.
               <br />
-              <span className="opacity-40">Estética aplicada.</span>
+              <span className="opacity-40">Est tica aplicada.</span>
             </h1>
           </div>
 
@@ -190,7 +183,7 @@ export default function WearPage() {
             href="/"
             className="hidden md:inline-flex text-sm font-semibold opacity-60 hover:opacity-100 transition underline underline-offset-4"
           >
-            ← Voltar
+            ? Voltar
           </Link>
         </div>
 
@@ -234,11 +227,12 @@ export default function WearPage() {
             href="/"
             className="text-sm font-semibold opacity-60 hover:opacity-100 transition underline underline-offset-4"
           >
-            ← Voltar
+            ? Voltar
           </Link>
         </div>
       </div>
     </main>
   );
 }
+
 
