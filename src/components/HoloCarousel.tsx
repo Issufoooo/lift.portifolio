@@ -1,15 +1,8 @@
-﻿"use client";
+"use client";
 
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, animate, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { EASE, EASE_SOFT } from "@/lib/motion";
-
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-  animate,
-} from "framer-motion";
 
 export const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -50,7 +43,7 @@ function useMediaQuery(
 const transition = { duration: 0.18, ease: EASE_SOFT };
 const transitionOverlay = { duration: 0.45, ease: EASE_SOFT };
 
-const DRAG_SENS = 0.25;  // usado com delta.x (incremental, não acumulado)
+const DRAG_SENS = 0.25;  // usado com delta.x (incremental, n o acumulado)
 const VEL_SENS  = 0.015;
 const WHEEL_STEP = 0.08;
 
@@ -70,7 +63,7 @@ const Carousel = memo(
     const faceWidth = cylinderWidth / Math.max(faceCount, 1);
     const radius = cylinderWidth / (2 * Math.PI);
 
-    // Única fonte de verdade: rotation MotionValue
+    //  nica fonte de verdade: rotation MotionValue
     const rotation = useMotionValue(0);
     const smoothRotation = useSpring(rotation, {
       stiffness: 70,
@@ -92,7 +85,7 @@ const Carousel = memo(
       const delta = wheelAccum.current;
       wheelAccum.current = 0;
       const next = rotation.get() + delta * WHEEL_STEP;
-      // usa animate() directamente sobre o MotionValue — sem conflito
+      // usa animate() directamente sobre o MotionValue   sem conflito
       animate(rotation, next, {
         type: "spring",
         stiffness: 75,
@@ -131,12 +124,12 @@ const Carousel = memo(
           className="relative flex h-full origin-center cursor-grab justify-center active:cursor-grabbing"
           style={{
             transform,
-            // NÃO usar rotateY aqui — conflitua com transform acima
+            // N O usar rotateY aqui   conflitua com transform acima
             width: cylinderWidth,
             transformStyle: "preserve-3d",
             touchAction: "pan-y",
           }}
-          // FIX PRINCIPAL: info.delta.x é incremental (por frame), não acumulado
+          // FIX PRINCIPAL: info.delta.x   incremental (por frame), n o acumulado
           onDrag={(_, info) => {
             if (!isCarouselActive) return;
             rotation.set(rotation.get() + info.delta.x * DRAG_SENS);
@@ -201,7 +194,7 @@ export default function HoloCarousel({
     setIsCarouselActive(false);
   };
 
-  // Fecha apenas a foto — NÃO chama onClose (não fecha o modal da empresa)
+  // Fecha apenas a foto   N O chama onClose (n o fecha o modal da empresa)
   const handleCloseImg = () => {
     setActiveImg(null);
     setIsCarouselActive(true);
@@ -209,7 +202,7 @@ export default function HoloCarousel({
 
   return (
     <motion.div layout className="relative">
-      {/* Botão de fechar o carousel/modal da empresa */}
+      {/* Bot o de fechar o carousel/modal da empresa */}
       {onClose && (
         <button
           onClick={onClose}
@@ -220,7 +213,7 @@ export default function HoloCarousel({
             transition text-base leading-none"
           aria-label="Fechar"
         >
-          ×
+           
         </button>
       )}
 
@@ -261,6 +254,7 @@ export default function HoloCarousel({
     </motion.div>
   );
 }
+
 
 
 
